@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карточки-предсказания | Волшебные пожелания</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="starsContainer"></div>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="card-container">
+        <div class="title">
+            <h1>*_* Карты судьбы *_*</h1>
+            <p>Кликни на карту — узнай своё предсказание</p>
+        </div>
+
+        <div class="cards-wrapper" id="cardsWrapper">
+            
+        </div>
+
+        <div style="text-align: center;">
+            <div class="progress">
+                Открыто карт: <span id="openedCount">0</span> / 3
+            </div>
+            <button class="reset-btn" id="resetBtn">Обновить карты</button>
+            <div class="hint">
+                <kbd>Откройте все карты!</kbd>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

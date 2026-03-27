@@ -1,0 +1,332 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a0a2a 0%, #120a2a 30%, #1a0a2a 60%, #0a0a2a 100%);
+    font-family: 'Segoe UI', 'Georgia', 'Times New Roman', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Звезды на фоне */
+.star {
+    position: fixed;
+    background: #fff9e6;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: twinkle 2s infinite alternate;
+    z-index: 1;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.2; transform: scale(1); }
+    100% { opacity: 0.8; transform: scale(1.2); }
+}
+
+/* Контейнер открытки */
+.card-container {
+    position: relative;
+    z-index: 10;
+    max-width: 1100px;
+    width: 100%;
+}
+
+/* Заголовок */
+.title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.title h1 {
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, #ffaa66, #ff8844, #cc66aa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 20px rgba(255, 136, 68, 0.3);
+    letter-spacing: 2px;
+}
+
+.title p {
+    color: #ccaa88;
+    margin-top: 10px;
+    font-size: 1rem;
+}
+
+/* Три карточки */
+.cards-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.card {
+    width: 260px;
+    min-height: 320px;
+    background: linear-gradient(145deg, #2a1a3a, #1a0a2a);
+    border-radius: 20px;
+    border: 2px solid #ff8844;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 15px rgba(255, 136, 68, 0.3);
+    cursor: pointer;
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 136, 68, 0.5);
+    border-color: #ffaa66;
+}
+
+/* Символы на закрытой карте */
+.card-symbol {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #ff8844;
+}
+
+.card-symbol.symbol1 { color: #ffaa66; }
+.card-symbol.symbol2 { color: #dd8844; }
+.card-symbol.symbol3 { color: #ff9966; }
+
+.card-label {
+    color: #ccaa88;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 300;
+}
+
+/* Содержимое открытой карты */
+.card-wish {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    animation: fadeIn 0.5s ease;
+}
+
+.card-wish .wish-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #f0e6cc;
+    font-style: italic;
+    font-family: 'Georgia', serif;
+}
+
+.card-wish .wish-icon {
+    font-size: 2.5rem;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Открытая карта */
+.card.opened {
+    background: linear-gradient(145deg, #2a1a3a, #221a35);
+    justify-content: center;
+}
+
+.card.opened .card-symbol,
+.card.opened .card-label {
+    display: none;
+}
+
+.card.opened .card-wish {
+    display: flex;
+}
+
+/* Кнопка сброса */
+.reset-btn {
+    display: block;
+    margin: 20px auto 0;
+    padding: 12px 32px;
+    background: linear-gradient(135deg, #8844aa, #aa5533);
+    border: none;
+    border-radius: 50px;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.reset-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+    box-shadow: 0 8px 20px rgba(136, 68, 170, 0.4);
+}
+
+/* Счетчик открытых карт */
+.progress {
+    text-align: center;
+    margin-top: 25px;
+    color: #ffaa77;
+    font-size: 0.9rem;
+    background: rgba(0, 0, 0, 0.4);
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 50px;
+    backdrop-filter: blur(4px);
+}
+
+.progress span {
+    font-weight: bold;
+    color: #ffaa66;
+    font-size: 1.2rem;
+}
+
+/* Конфетти canvas */
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* Модальное окно поздравления */
+.congrats-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    animation: fadeInModal 0.4s ease;
+}
+
+@keyframes fadeInModal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background: linear-gradient(145deg, #2a1a3a, #1a0a2a);
+    border: 3px solid #ffaa66;
+    border-radius: 48px;
+    padding: 40px 50px;
+    text-align: center;
+    max-width: 500px;
+    margin: 20px;
+    box-shadow: 0 0 50px rgba(255, 136, 68, 0.5);
+    animation: slideUp 0.5s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-content h2 {
+    font-size: 2rem;
+    background: linear-gradient(135deg, #ffaa66, #ff8844);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 20px;
+}
+
+.modal-content p {
+    color: #f0e6cc;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.modal-close {
+    background: linear-gradient(135deg, #ff8844, #aa44ff);
+    border: none;
+    padding: 12px 32px;
+    border-radius: 50px;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.modal-close:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 136, 68, 0.5);
+}
+
+.hint {
+    text-align: center;
+    margin-top: 25px;
+    color: #8866aa;
+    font-size: 0.8rem;
+}
+
+.hint kbd {
+    background: #1a1025;
+    padding: 4px 10px;
+    border-radius: 20px;
+    color: #ffaa77;
+}
+
+@media (max-width: 700px) {
+    .cards-wrapper {
+        gap: 15px;
+    }
+    .card {
+        width: 200px;
+        min-height: 260px;
+        padding: 15px;
+    }
+    .card-symbol {
+        font-size: 3rem;
+    }
+    .card-wish .wish-text {
+        font-size: 0.9rem;
+    }
+    .title h1 {
+        font-size: 1.8rem;
+    }
+    .modal-content {
+        padding: 30px 25px;
+    }
+    .modal-content h2 {
+        font-size: 1.5rem;
+    }
+}
